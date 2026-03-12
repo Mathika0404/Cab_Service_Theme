@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media Platform</title>
+
+  <!-- GOOGLE FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <!-- REMIX ICON -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/booking.css">
+</head>
+<body>
+
+<!-- PRELOADER -->
+<!-- <div id="preloader">
+  <img id="loaderGif" src="./images/preloader.gif" alt="Loading...">
+</div> -->
+
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="login-modal">
+
+  <div class="login-box">
+    <span class="close-btn" onclick="closeLogin()">&times;</span>
+
+    <h2 id="formTitle">Login to Book Your Ride</h2>
+    <p id="formSubtitle">Enter your details to access cab booking services</p>
+
+    <form id="authForm" onsubmit="handleAuthSubmit(event)">
+
+      <!-- SIGNUP ONLY -->
+      <input type="text" id="fullName" placeholder="Full Name" style="display:none;">
+      
+      <input type="tel" id="phoneNumber" placeholder="Phone Number">
+
+      <!-- EMAIL -->
+      <input type="email" placeholder="Email Address" required>
+
+      <!-- PASSWORD -->
+      <div class="password-field">
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <i class="fa-solid fa-eye-slash toggle-eye" id="eyeIcon" onclick="togglePassword()"></i>
+      </div>
+
+      <!-- CONFIRM PASSWORD (SIGNUP ONLY) -->
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" style="display:none;">
+
+      <button type="submit" class="login-submit" id="submitBtn">
+        Log In
+      </button>
+
+    </form>
+
+    <p class="switch-text">
+      <span id="switchText">Don't have an account?</span>
+      <a href="javascript:void(0)" onclick="toggleAuth()">Sign up</a>
+    </p>
+
+  </div>
+
+</div>
+
+<!-- NAVBAR -->
+<header>
+  <nav class="navbar">
+
+    <div class="nav__header">
+      <div class="nav__logo">
+        <a href="index.html">
+          <img src="./images/stackly_logo.webp" class="logo-img" alt="logo">
+        </a>
+      </div>
+
+      <div class="nav__menu__btn" id="menu-btn">
+        <i class="ri-menu-line"></i>
+      </div>
+    </div>
+
+    <ul class="nav__links" id="nav-links">
+      <li class="dropdown">
+        <a href="index.html">Home</a>
+        <i class="ri-arrow-down-s-line arrow"></i>
+        <ul class="dropdown-menu">
+          <li><a href="index2.html">Home Page 2</a></li>
+        </ul>
+      </li>
+
+      <!-- <li><a href="about.html">About Us</a></li> -->
+      <li><a href="services.html">Services</a></li>
+      <li><a href="booking.html">Book a Ride</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+<li>
+  <a href="javascript:void(0)" onclick="openLogin()">Login</a>
+</li>
+
+<li>
+  <a href="javascript:void(0)" onclick="openSignup()" class="signup-nav">Signup</a>
+</li>
+    </ul>
+
+  </nav>
+</header>
+
+
+<!-- CAB BOOKING HERO -->
+<section class="ride-hero">
+
+  <!-- BACKGROUND IMAGE -->
+  <div class="ride-bg"></div>
+
+  <!-- DARK OVERLAY -->
+  <div class="ride-overlay"></div>
+
+  <!-- CONTENT -->
+  <div class="ride-container">
+    <div class="ride-text">
+
+      <h1>Book Your Cab Ride Instantly</h1>
+
+      <p>
+        Need a quick ride across the city or an airport transfer?
+        Our cab booking service lets you reserve a ride in seconds
+        with professional drivers and comfortable vehicles.
+      </p>
+
+      <div class="ride-actions">
+        <a href="404.html" class="ride-btn book-ride">
+          <i class="ri-taxi-line"></i> Book a Ride
+        </a>
+
+        <a href="404.html" class="ride-btn call-book">
+          <i class="ri-phone-line"></i> Call for Booking
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+
+<section class="taxi-booking">
+
+<h2 class="taxi-title">Book a Ride</h2>
+
+<div class="taxi-wrapper">
+
+<!-- LEFT IMAGE -->
+<div class="taxi-image">
+<img src="./images/booking_image.webp" alt="Cab">
+</div>
+
+<!-- BOOKING FORM -->
+<div class="taxi-form-box">
+
+<form id="taxiForm">
+
+<div class="taxi-row">
+<input type="text" placeholder="Full Name" id="taxiName">
+<input type="tel" placeholder="Phone Number" id="taxiPhone">
+</div>
+
+<div class="taxi-row">
+<input type="date" id="taxiPickupDate">
+<input type="date" id="taxiDropDate">
+</div>
+
+<input type="text" placeholder="Pickup Location" id="taxiPickupLocation">
+
+<select id="taxiCarType">
+<option value="">Select Your Cab</option>
+<option>Sedan</option>
+<option>SUV</option>
+<option>Mini</option>
+</select>
+
+<button type="submit" class="taxi-book-btn">Book Now</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+<!-- SERVICE STEPS -->
+<div class="taxi-steps">
+
+<div class="taxi-card">
+<i class="ri-smartphone-line"></i>
+<h4>Online Ride Booking</h4>
+<p>Book your cab easily using our online booking form anytime.</p>
+</div>
+
+<div class="taxi-card">
+<i class="ri-taxi-line"></i>
+<h4>Driver Arrives</h4>
+<p>Your driver will arrive quickly at your pickup location.</p>
+</div>
+
+<div class="taxi-card">
+<i class="ri-road-map-line"></i>
+<h4>Enjoy Your Trip</h4>
+<p>Travel safely and comfortably to your destination.</p>
+</div>
+
+</div>
+
+
+<!-- CONTACT BOX -->
+<div class="taxi-help">
+<p>Having Trouble?</p>
+<h3>Contact Us : 123-234-1234</h3>
+</div>
+
+</section>
+
+
+<section class="cab-cta">
+
+  <div class="cab-cta-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="cab-cta-image">
+      <img src="./images/cta_image.webp" alt="Cab Booking">
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="cab-cta-content">
+
+      <p class="cab-small">
+        <i class="ri-taxi-line"></i> QUICK CAB BOOKING
+      </p>
+
+      <h3>Book Your Cab Instantly</h3>
+
+      <div class="cab-cta-form">
+        <input type="text" placeholder="Enter Pickup Location">
+        <a href="404.html" class="cab-cta-btn">Book Now →</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER SECTION -->
+<footer class="gov-footer">
+
+  <div class="footer-container">
+
+    <!-- ABOUT CAB SERVICE -->
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="./images/stackly_logo.webp" alt="Cab Service Logo">
+      </div>
+
+      <p>
+        Our cab service provides safe, reliable, and affordable rides
+        for city travel, airport transfers, and long-distance journeys.
+        With professional drivers and well-maintained vehicles,
+        we ensure a comfortable travel experience anytime, anywhere.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="booking.html">Book a Ride</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- SOCIAL MEDIA -->
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <ul class="social-links">
+        <li>
+          <a href="404.html"><i class="ri-facebook-fill"></i> Facebook</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-twitter-x-line"></i> Twitter</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-instagram-line"></i> Instagram</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-linkedin-fill"></i> LinkedIn</a>
+        </li>
+        <li>
+          <a href="404.html"><i class="ri-youtube-fill"></i> YouTube</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- OUR SERVICES -->
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="404.html">City Rides</a></li>
+        <li><a href="404.html">Airport Pickup & Drop</a></li>
+        <li><a href="404.html">Outstation Trips</a></li>
+        <li><a href="404.html">Hourly Rentals</a></li>
+        <li><a href="404.html">Corporate Travel</a></li>
+      </ul>
+    </div>
+
+    <!-- SUPPORT -->
+    <div class="footer-col">
+      <h4>Customer Support</h4>
+      <ul>
+        <li><a href="404.html">Help Center</a></li>
+        <li><a href="404.html">Booking Support</a></li>
+        <li><a href="404.html">Safety Guidelines</a></li>
+        <li><a href="404.html">Driver Registration</a></li>
+        <li><a href="404.html">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- FOOTER BOTTOM -->
+  <div class="footer-bottom">
+    <p>© 2026 QuickRide Cab Services | All Rights Reserved</p>
+  </div>
+
+</footer>
+<script>
+
+document.getElementById("taxiForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const name = document.getElementById("taxiName").value.trim();
+const phone = document.getElementById("taxiPhone").value.trim();
+const pickupDate = document.getElementById("taxiPickupDate").value;
+const dropDate = document.getElementById("taxiDropDate").value;
+const pickupLocation = document.getElementById("taxiPickupLocation").value.trim();
+const carType = document.getElementById("taxiCarType").value;
+
+if(!name || !phone || !pickupDate || !dropDate || !pickupLocation || !carType){
+
+alert("Please fill all fields before booking a cab.");
+return;
+
+}
+
+window.location.href="404.html";
+
+});
+
+</script>
+<script src="./js/script.js"></script>
+</body>
+</html>
