@@ -732,9 +732,174 @@ header{
 
 }
 
+/* SECTION */
+.payment-section{
+  padding:80px 20px;
+  background:#000;
+  color:#fff;
+  text-align:center;
+}
+
+/* HEADING */
+.payment-heading{
+  font-size:36px;
+  margin-bottom:10px;
+}
+
+.payment-subtitle{
+  color:#aaa;
+  margin-bottom:50px;
+}
+
+/* CONTAINER */
+.payment-container{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr); /* 👈 4 equal columns */
+  gap:25px;
+  max-width:1000px;
+  margin:auto;
+}
+
+/* CARD */
+.payment-card{
+  background:#111;
+  padding:25px;
+  border-radius:15px;
+  cursor:pointer;
+  transition:0.3s;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+/* ICON */
+.payment-card i{
+  font-size:35px;
+  color:#f5b301; /* golden */
+  margin-bottom:10px;
+}
+
+/* TEXT */
+.payment-card h3{
+  margin-bottom:8px;
+}
+
+.payment-card p{
+  font-size:14px;
+  color:#bbb;
+}
+
+/* HOVER */
+.payment-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 10px 30px rgba(245,179,1,0.2);
+}
+
+/* ACTIVE SELECTED */
+.payment-card.active{
+  border:1px solid #f5b301;
+  background:#1a1a1a;
+}
+
+/* BUTTON */
+.pay-btn{
+  margin-top:40px;
+  padding:12px 30px;
+  background:#f5b301;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+@media (max-width:768px){
+
+  .payment-section{
+    padding:60px 15px;
+  }
+
+  .payment-heading{
+    font-size:28px;
+  }
+
+  .payment-subtitle{
+    font-size:14px;
+    margin-bottom:35px;
+  }
+
+  .payment-container{
+    grid-template-columns: repeat(2, 1fr); /* 👈 2 per row */
+    gap:20px;
+  }
+
+  .payment-card{
+    padding:22px;
+  }
+
+  .payment-card i{
+    font-size:30px;
+  }
+
+  .payment-card h3{
+    font-size:16px;
+  }
+
+  .payment-card p{
+    font-size:13px;
+  }
+
+  .pay-btn{
+    padding:10px 25px;
+    font-size:14px;
+  }
+
+}
+
+@media (max-width:360px){
+
+  .payment-section{
+    padding:50px 12px;
+  }
+
+  .payment-heading{
+    font-size:22px;
+  }
+
+  .payment-subtitle{
+    font-size:13px;
+    margin-bottom:25px;
+  }
+
+  .payment-container{
+    grid-template-columns: 1fr; /* 👈 single column */
+    gap:15px;
+  }
+
+  .payment-card{
+    padding:20px;
+    border-radius:12px;
+  }
+
+  .payment-card i{
+    font-size:26px;
+  }
+
+  .payment-card h3{
+    font-size:15px;
+  }
+
+  .payment-card p{
+    font-size:12px;
+    line-height:1.5;
+  }
+
+  .pay-btn{
+    width:100%; /* 👈 full width button */
+    padding:10px;
+    font-size:14px;
+  }
+
+}
 
 /* TAXI BOOKING SECTION */
-
 .taxi-booking{
   background:#f1f1f1;
   padding:80px 8%;

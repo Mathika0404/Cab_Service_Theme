@@ -152,7 +152,47 @@
 
 </section>
 
+<section class="payment-section">
 
+  <h2 class="payment-heading">Choose Payment Method</h2>
+  <p class="payment-subtitle">Secure and flexible payment options for your ride</p>
+
+  <div class="payment-container">
+
+    <!-- CARD -->
+    <div class="payment-card active">
+      <i class="ri-wallet-3-line"></i>
+      <h3>Cash</h3>
+      <p>Pay directly to the driver after your trip.</p>
+    </div>
+
+    <!-- UPI -->
+    <div class="payment-card">
+      <i class="ri-smartphone-line"></i>
+      <h3>UPI</h3>
+      <p>Fast and secure payments using any UPI app.</p>
+    </div>
+
+    <!-- CARD -->
+    <div class="payment-card">
+      <i class="ri-bank-card-line"></i>
+      <h3>Credit / Debit Card</h3>
+      <p>Pay securely using your bank card.</p>
+    </div>
+
+    <!-- WALLET -->
+    <div class="payment-card">
+      <i class="ri-secure-payment-line"></i>
+      <h3>Wallet</h3>
+      <p>Use your in-app wallet for quick payments.</p>
+    </div>
+
+  </div>
+
+  <!-- BUTTON -->
+  <button class="pay-btn" onclick="go404()">Confirm Payment</button>
+
+</section>
 
 <section class="taxi-booking">
 
@@ -347,6 +387,23 @@
 
 </footer>
 <script>
+  function go404(){
+  window.location.href = "404.html";
+}
+
+
+const cards = document.querySelectorAll(".payment-card");
+
+cards.forEach(card => {
+  card.addEventListener("click", () => {
+
+    cards.forEach(c => c.classList.remove("active"));
+
+    card.classList.add("active");
+
+  });
+});
+
 
 document.getElementById("taxiForm").addEventListener("submit", function(e){
 

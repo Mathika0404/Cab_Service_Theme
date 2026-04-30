@@ -14,7 +14,9 @@ window.addEventListener("load", () => {
 
 });
 
-
+function goTo404(){
+  window.location.href = "404.html";
+}
 
   /* SCROLL EFFECT */
   window.addEventListener("scroll", () => {

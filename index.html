@@ -344,6 +344,98 @@
 
 </section>
 
+<section class="faq-section">
+
+  <h2>Cab Service FAQs</h2>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      <h3>How do I book a cab?</h3>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-answer">
+      You can easily book a cab through our website or mobile app by entering your pickup and drop location, selecting your preferred vehicle, and confirming your ride.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      <h3>What payment methods are available?</h3>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-answer">
+      We accept multiple payment options including cash, credit/debit cards, UPI, and digital wallets for a smooth and convenient experience.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      <h3>Can I schedule a ride in advance?</h3>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-answer">
+      Yes, you can pre-book your ride by selecting a future date and time while booking. This ensures your cab arrives on time without any delays.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      <h3>Are your drivers verified?</h3>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-answer">
+      All our drivers go through strict background checks and verification processes to ensure passenger safety and reliability.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      <h3>What should I do if I cancel my ride?</h3>
+      <span class="icon">+</span>
+    </div>
+    <p class="faq-answer">
+      You can cancel your ride anytime through the app or website. Cancellation charges may apply depending on the timing of the cancellation.
+    </p>
+  </div>
+
+</section>
+
+<section class="cab-section">
+
+  <h2 class="cab-heading">Choose Your Comfortable Cab</h2>
+
+  <div class="cab-container">
+
+    <!-- ECONOMY -->
+    <div class="cab-card">
+      <img src="images/cab.png" alt="">
+      <h3>Economy Cab</h3>
+      <p>✔ 4 Seats<br>✔ Affordable ride<br>✔ Best for daily travel</p>
+      <h4>₹12/km</h4>
+      <button onclick="goTo404()">Book Now</button>
+    </div>
+
+    <!-- STANDARD -->
+    <div class="cab-card active">
+      <img src="images/cab.png" alt="">
+      <h3>Standard Cab</h3>
+      <p>✔ 4-5 Seats<br>✔ AC comfort<br>✔ Premium experience</p>
+      <h4>₹18/km</h4>
+      <button onclick="goTo404()">Book Now</button>
+    </div>
+
+    <!-- BUSINESS -->
+    <div class="cab-card">
+      <img src="images/cab.png" alt="">
+      <h3>Business Cab</h3>
+      <p>✔ 6-7 Seats<br>✔ Luxury interior<br>✔ Corporate travel</p>
+      <h4>₹25/km</h4>
+      <button onclick="goTo404()">Book Now</button>
+    </div>
+
+  </div>
+
+</section>
 
 <!-- FOOTER SECTION -->
 <footer class="gov-footer">
@@ -431,6 +523,39 @@
 
 </footer>
 <script>
+const faqs = document.querySelectorAll(".faq-item");
+
+faqs.forEach(faq => {
+  const question = faq.querySelector(".faq-question");
+  const answer = faq.querySelector(".faq-answer");
+  const icon = faq.querySelector(".icon");
+
+  question.addEventListener("click", () => {
+
+    // Close others
+    faqs.forEach(item => {
+      if(item !== faq){
+        item.classList.remove("active");
+        item.querySelector(".faq-answer").style.maxHeight = null;
+        item.querySelector(".icon").innerText = "+";
+      }
+    });
+
+    // Toggle current
+    faq.classList.toggle("active");
+
+    if(faq.classList.contains("active")){
+      answer.style.maxHeight = answer.scrollHeight + "px";
+      icon.innerText = "−";
+    } else {
+      answer.style.maxHeight = null;
+      icon.innerText = "+";
+    }
+
+  });
+});
+
+
 const slides = document.querySelectorAll(".hero-slide");
 let index = 0;
 

@@ -848,6 +848,307 @@ label{
   line-height:1.5;
 }
 
+/*FAQ SECTION*/
+.faq-section{
+  padding:80px 20px;
+  /* max-width:1600px; */
+  margin:auto;
+  background:#000; /* 🔥 black background */
+  color:#fff; /* 🔥 white text */
+}
+
+.faq-section h2{
+  text-align:center;
+  margin-bottom:40px;
+  color:#fff;
+}
+
+.faq-item{
+  border-bottom:1px solid rgba(255,255,255,0.2);
+  padding:15px 0;
+}
+
+.faq-question{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+}
+
+.faq-question h3{
+  font-size:18px;
+  margin:0;
+  color:#fff;
+}
+
+/* ⭐ ICON GOLD COLOR */
+.icon{
+  font-size:22px;
+  font-weight:bold;
+  color:#f5b301; /* golden yellow */
+  transition:0.3s;
+}
+
+/* ANSWER */
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.4s ease;
+  color:#ddd; /* slightly light white */
+}
+
+/* ACTIVE */
+.faq-item.active .faq-answer{
+  margin-top:10px;
+}
+
+@media (max-width:768px){
+
+  .faq-section{
+    padding:60px 15px;
+  }
+
+  .faq-section h2{
+    font-size:28px;
+    margin-bottom:30px;
+  }
+
+  .faq-item{
+    padding:12px 0;
+  }
+
+  .faq-question h3{
+    font-size:16px;
+  }
+
+  .icon{
+    font-size:20px;
+  }
+
+  .faq-answer{
+    font-size:14px;
+    line-height:1.6;
+  }
+
+}
+
+@media (max-width:360px){
+
+  .faq-section{
+    padding:50px 12px;
+  }
+
+  .faq-section h2{
+    font-size:22px;
+    margin-bottom:25px;
+  }
+
+  .faq-item{
+    padding:10px 0;
+  }
+
+  .faq-question{
+    gap:8px;
+  }
+
+  .faq-question h3{
+    font-size:14px;
+    line-height:1.4;
+  }
+
+  .icon{
+    font-size:18px;
+  }
+
+  .faq-answer{
+    font-size:13px;
+    line-height:1.5;
+  }
+
+}
+
+/* SECTION */
+.cab-section{
+  padding:80px 20px;
+  background:#f1f1f1;
+  text-align:center;
+}
+
+/* HEADING */
+.cab-heading{
+  color:#000;
+  font-size:36px;
+  margin-bottom:50px;
+}
+
+/* CONTAINER */
+.cab-container{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+/* CARD */
+.cab-card{
+  background:#111;
+  color:#fff;
+  width:340px;              
+  padding:30px;            
+  border-radius:18px;
+  transition:0.3s;
+  position:relative;
+}
+
+/* ACTIVE CARD */
+.cab-card.active{
+  background:#f5b301;
+  color:#000;
+  transform:scale(1.08);   
+}
+
+/* IMAGE */
+.cab-card img{
+  width:100%;
+  height:180px;            
+  object-fit:contain;
+  margin-bottom:20px;
+}
+
+/* TITLE */
+.cab-card h3{
+  font-size:22px;          
+  margin-bottom:12px;
+}
+
+/* TEXT */
+.cab-card p{
+  font-size:15px;
+  line-height:1.7;
+  margin-bottom:18px;
+}
+
+/* PRICE */
+.cab-card h4{
+  font-size:26px;          
+  margin-bottom:18px;
+}
+
+/* BUTTON */
+.cab-card button{
+  padding:12px 25px;      
+  font-size:15px;
+  border-radius:10px;
+  cursor: pointer;
+}
+
+/* BUTTON (ACTIVE CARD) */
+.cab-card.active button{
+  background:#000;
+  color:#fff;
+}
+
+/* HOVER */
+.cab-card:hover{
+  transform:translateY(-8px);
+}
+
+@media (max-width:768px){
+
+  .cab-section{
+    padding:60px 15px;
+  }
+
+  .cab-heading{
+    font-size:28px;
+    margin-bottom:40px;
+  }
+
+  .cab-container{
+    gap:20px;
+  }
+
+  .cab-card{
+    width:300px;           /* slightly reduce */
+    padding:25px;
+  }
+
+  .cab-card img{
+    height:160px;
+  }
+
+  .cab-card h3{
+    font-size:20px;
+  }
+
+  .cab-card p{
+    font-size:14px;
+  }
+
+  .cab-card h4{
+    font-size:22px;
+  }
+
+  .cab-card button{
+    padding:10px 20px;
+    font-size:14px;
+  }
+
+  .cab-card.active{
+    transform:scale(1.05); /* reduce zoom */
+  }
+
+}
+
+@media (max-width:360px){
+
+  .cab-section{
+    padding:50px 12px;
+  }
+
+  .cab-heading{
+    font-size:22px;
+    margin-bottom:30px;
+  }
+
+  .cab-container{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .cab-card{
+    width:100%;           /* full width */
+    padding:20px;
+  }
+
+  .cab-card img{
+    height:140px;
+  }
+
+  .cab-card h3{
+    font-size:18px;
+  }
+
+  .cab-card p{
+    font-size:13px;
+    line-height:1.6;
+  }
+
+  .cab-card h4{
+    font-size:20px;
+  }
+
+  .cab-card button{
+    width:100%;          /* full width button */
+    padding:10px;
+    font-size:14px;
+  }
+
+  .cab-card.active{
+    transform:none;      /* avoid overflow */
+  }
+
+}
 
 /*FOOTER SECTION*/
 .gov-footer{
